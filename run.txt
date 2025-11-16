@@ -1,0 +1,50 @@
+Project 8: Simple Demo Scene – "Nonlinear Lissajous Galaxy"
+Author: Keny Beauzile
+Course: CST-310 Computer Graphics
+Instructor: Ricardo Citro
+Platform: Ubuntu Linux (GCU VM / UTM, 64-bit)
+
+============================================================
+1. Required software (install once)
+============================================================
+
+sudo apt update
+sudo apt install -y build-essential libglfw3-dev mesa-common-dev
+
+(If pkg-config is missing, also: sudo apt install -y pkg-config)
+
+============================================================
+2. Build command
+============================================================
+
+Inside the folder that contains main.cpp:
+
+Option A (recommended, auto-detects GLFW flags):
+
+g++ -std=c++17 -O2 main.cpp -o project8_demo $(pkg-config --cflags --libs glfw3)
+
+Option B (fallback if pkg-config is not available):
+
+g++ -std=c++17 -O2 main.cpp -o project8_demo \
+    -lglfw -lGL -lm -ldl -lpthread -lX11 -lXrandr -lXi
+
+============================================================
+3. Run command
+============================================================
+
+./project8_demo
+
+- The window opens at 800x600 but can be resized.
+- Press ESC to quit.
+
+============================================================
+4. Taking screenshot and video (for submission)
+============================================================
+
+1. Run ./project8_demo.
+2. Wait until the galaxy is in a nice pose; use your desktop screenshot shortcut
+   to capture the frame and save it as PNG/JPG.
+3. Use any screen recorder you like (e.g., SimpleScreenRecorder or OBS) to
+   record about 5–10 seconds of the animation.
+4. Upload the video to Loom/YouTube/Vimeo and submit the share link in the
+   digital classroom, as required by Project 8.
